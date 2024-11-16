@@ -4,12 +4,12 @@ A kotlin dsl, which streamlines working with json data , where dev can use famil
 one eg , [see tests for more examples]
 ```
  json {
-            "intField" to 7
-            "stringField" to "seven"
-            "arrayField" to arrayOf(
+            "intField" .. 7
+            "stringField" .. "seven"
+            "arrayField" .. arrayOf(
                     {
-                        "simpleItem" to {
-                            "itemField" to 5
+                        "simpleItem" .. {
+                            "itemField" .. 5
                         }
                     }
             )
@@ -24,8 +24,8 @@ want to achive a typed json data , that combines , typed behaviour of kotlin , a
   class ATypedDataClass(val fieldPresent : String)  
 
   json<ATypedDataClass> {
-            "fieldPresent" to "value"
-            "fieldNotPresent1"  to "value"  //this gives error
+            "fieldPresent" .. "value"
+            "fieldNotPresent1"  .. "value"  //this gives error
         }
 ```
 
@@ -35,14 +35,14 @@ want to achive a typed json data , that combines , typed behaviour of kotlin , a
 
 ```kotlin
 val myJson = json {
-    "myVlaue" to "value"
+    "myVlaue" .. "value"
 }
 ```
 
-`to` **as replacement of** `:`
+`..` **as replacement of** `:`
 ```kotlin
 val myjson = json {
-    "myValue" to "value"
+    "myValue" .. "value"
 }
 ```
 **no `,` between field declaration**
@@ -53,10 +53,10 @@ line feed is used for this
 Jsons can be nested to any level you want
 ```kotlin
 val myJson = json {
-    "myField" to { //no need to add json { } symbolize json { } implicitly
-        "myval" to "value"
-        "objectVal" to {
-            "intVal" to 1
+    "myField" .. { //no need .. add json { } symbolize json { } implicitly
+        "myval" .. "value"
+        "objectVal" .. {
+            "intVal" .. 1
         }
     }
 }
@@ -67,13 +67,13 @@ We can give value as kotlin object as well. as long as they
 are serializable via jackson or other json parsers.
 ```kotlin
 val myJson = json {
-    "stringField" to "stringValue"
-    "intField" to 1
-    "booleanField" to true
-    "jsonField" to {
-        "myField" to "field"
+    "stringField" .. "stringValue"
+    "intField" .. 1
+    "booleanField" .. true
+    "jsonField" .. {
+        "myField" .. "field"
     }
-    "nativeObjectField" to TestDataClass(
+    "nativeObjectField" .. TestDataClass(
         fieldOne = "myfield"
     )
 }
@@ -85,7 +85,7 @@ there are some rule working with arrayOf
 * **Array of kotlin objects**
     ```kotlin
         val myjson = json {
-            "arrayContruct" to arrayOf(
+            "arrayContruct" .. arrayOf(
                 1 , "2" , 3.0
             )
         }
@@ -93,13 +93,13 @@ there are some rule working with arrayOf
 * **Array of Json objects**
     ```kotlin
         val myjson = json {
-            "arrayContruct" to arrayOf(
+            "arrayContruct" .. arrayOf(
                 {
-                    "myField" to "1"
-                    "mycash" to 3
+                    "myField" .. "1"
+                    "mycash" .. 3
                 },
                 {
-                    "fieldOne" to 7
+                    "fieldOne" .. 7
                 }
             )
         }
@@ -109,11 +109,11 @@ there are some rule working with arrayOf
     ```kotlin
         //illegal value
         val myjson = json {
-            "arrayConstruct" to arrayOf(
+            "arrayConstruct" .. arrayOf(
                 "1" ,
                  2 ,
-                { //json will not be added to array
-                    "myField" to "9"
+                { //json will not be added .. array
+                    "myField" .. "9"
                 }    
             ) 
         }
@@ -121,11 +121,11 @@ there are some rule working with arrayOf
 * **if we need to mix kotlin objects and json object we can use explicit json construct like this**
    ```kotlin
         val myjson = json {
-            "arrayConstruct" to arrayOf(
+            "arrayConstruct" .. arrayOf(
                 "1" ,
                  2 ,
                 json { //json will be added as array
-                    "myField" to "9"
+                    "myField" .. "9"
                 }    
             ) 
         }
@@ -135,37 +135,37 @@ Another way to create array is to use the `array` builder.</br>
 ```kotlin
     val myArray = array { //standalone array
         plus {
-            "fieldOne" to "one"
+            "fieldOne" .. "one"
         }
         plus {
-            "fieldOne" to "two"
+            "fieldOne" .. "two"
         }
     }
     val myJson = json {
-        "arrayField" to array { //inside json
+        "arrayField" .. array { //inside json
             plus {
-                "fieldOne" to "one"
+                "fieldOne" .. "one"
             }
             plus {
-                "fieldOne" to "two"
+                "fieldOne" .. "two"
             }
         }
     }
 ```
 
-**Every value will added to array in order the appear on code top to bottom**</br>
+**Every value will add to array in order the appear on code top to bottom**</br>
 **no `,` needed between elements**
 **Ways to add value to** `array`
 * use plus to add json value </br>
   - we can use plus and the implicit json construct to add new json to array
   ```kotlin
     val myJson = json { 
-        "arrayField" to array {
+        "arrayField" .. array {
             plus {
-                "fieldOne" to "one"
+                "fieldOne" .. "one"
             }
             plus {
-            "fieldOne" to "two"
+            "fieldOne" .. "two"
             }
         }
     }
@@ -178,15 +178,15 @@ Another way to create array is to use the `array` builder.</br>
   * `plus { }` is equivalent to `+ json { }`
   ```kotlin
     val myJson = json {
-        "myArray" to array {
+        "myArray" .. array {
             + 1 
             + "one"
             + 1.1
             + json {
-                "oneField" to "field"
+                "oneField" .. "field"
             } 
             plus {
-                "one" to 1
+                "one" .. 1
             } 
         }
     }
@@ -196,93 +196,93 @@ Another way to create array is to use the `array` builder.</br>
   Copied from this test:  [real json to json dsl ](https://github.com/vivek656/kotlin-json-dsl/blob/84962b591ae773b96b5e203171eeff5127058ce8/src/test/kotlin/latwal/kotlin/jsondsl/kotlinjsondsl/json/builder/BuilderTests.kt#L137)
 ```kotlin
     json {
-            "kind" to "youtube#searchListResponse"
-            "etag" to "q4ibjmYp1KA3RqMF4jFLl6PBwOg"
-            "nextPageToken" to "CAUQAA"
-            "regionCode" to "NL"
-            "pageInfo" to {
-                "totalResults" to 1_000_000
-                "resultsPerPage" to 5
+            "kind" .. "youtube#searchListResponse"
+            "etag" .. "q4ibjmYp1KA3RqMF4jFLl6PBwOg"
+            "nextPageToken" .. "CAUQAA"
+            "regionCode" .. "NL"
+            "pageInfo" .. {
+                "TotalResults" .. 1_000_000
+                "resultsPerPage" .. 5
             }
-            "nativeObjectField" to TestDataClass(
+            "nativeObjectField" .. TestDataClass(
                 fieldOne = "myfield"
             )
-            "arrayContruct" to arrayOf(
+            "arrayContruct" .. arrayOf(
                 "k",
                 json {
-                    "json field" to "mismatch"
+                    "json field" .. "mismatch"
                 }
             )
-            "array2" to arrayOf(
+            "array2" .. arrayOf(
                 1,"2",3
             )
-            "items" to array {
+            "items" .. array {
                 plus {
-                    "kind" to "youtube#searchResult"
-                    "etag" to "QCsHBifbaernVCbLv8Cu6rAeaDQ"
-                    "id" to {
-                        "kind" to "youtube#video"
-                        "videoId" to "TvWDY4Mm5GM"
+                    "kind" .. "youtube#searchResult"
+                    "etag" .. "QCsHBifbaernVCbLv8Cu6rAeaDQ"
+                    "id" .. {
+                        "kind" .. "youtube#video"
+                        "videoId" .. "TvWDY4Mm5GM"
                     }
-                    "snippet" to {
-                        "publishedAt" to "2023-07-24T14:15:01Z"
-                        "channelId" to "UCwozCpFp9g9x0wAzuFh0hwQ"
-                        "title" to "3 Football Clubs Kylian Mbappe Should Avoid Signing ✍️❌⚽️ #football #mbappe #shorts"
-                        "description" to ""
-                        "thumbnails" to {
-                            "default" to {
-                                "url" to "https://i.ytimg.com/vi/TvWDY4Mm5GM/default.jpg"
-                                "width" to 120
-                                "height" to 90
+                    "snippet" .. {
+                        "publishedAt" .. "2023-07-24T14:15:01Z"
+                        "channelId" .. "UCwozCpFp9g9x0wAzuFh0hwQ"
+                        "title" .. "3 Football Clubs Kylian Mbappe Should Avoid Signing ✍️❌⚽️ #football #mbappe #shorts"
+                        "description" .. ""
+                        "thumbnails" .. {
+                            "default" .. {
+                                "url" .. "https://i.ytimg.com/vi/TvWDY4Mm5GM/default.jpg"
+                                "width" .. 120
+                                "height" .. 90
                             }
-                            "medium" to {
-                                "url" to "https://i.ytimg.com/vi/TvWDY4Mm5GM/mqdefault.jpg"
-                                "width" to 320
-                                "height" to 180
+                            "medium" .. {
+                                "url" .. "https://i.ytimg.com/vi/TvWDY4Mm5GM/mqdefault.jpg"
+                                "width" .. 320
+                                "height" .. 180
                             }
-                            "high" to {
-                                "url" to "https://i.ytimg.com/vi/TvWDY4Mm5GM/hqdefault.jpg"
-                                "width" to 480
-                                "height" to 360
+                            "high" .. {
+                                "url" .. "https://i.ytimg.com/vi/TvWDY4Mm5GM/hqdefault.jpg"
+                                "width" .. 480
+                                "height" .. 360
                             }
                         }
-                        "channelTitle" to "FC Motivate"
-                        "liveBroadcastContent" to "none"
-                        "publishTime" to "2023-07-24T14:15:01Z"
+                        "channelTitle" .. "FC Motivate"
+                        "liveBroadcastContent" .. "none"
+                        "publishTime" .. "2023-07-24T14:15:01Z"
                     }
                 }
                 plus {
-                    "kind" to "youtube#searchResult"
-                    "etag" to "0NG5QHdtIQM_V-DBJDEf-jK_Y9k"
-                    "id" to {
-                        "kind" to "youtube#video"
-                        "videoId" to "aZM_42CcNZ4"
+                    "kind" .. "youtube#searchResult"
+                    "etag" .. "0NG5QHdtIQM_V-DBJDEf-jK_Y9k"
+                    "id" .. {
+                        "kind" .. "youtube#video"
+                        "videoId" .. "aZM_42CcNZ4"
                     }
-                    "snippet" to {
-                        "publishedAt" to "2023-07-24T16:09:27Z"
-                        "channelId" to "UCM5gMM_HqfKHYIEJ3lstMUA"
-                        "title" to "Which Football Club Could Cristiano Ronaldo Afford To Buy? 💰"
-                        "description" to "Sign up to Sorare and get a FREE card: https://sorare.pxf.io/NellisShorts Give Soraredata a go for FREE: ..."
-                        "thumbnails" to {
-                            "default" to {
-                                "url" to "https://i.ytimg.com/vi/aZM_42CcNZ4/default.jpg"
-                                "width" to 120
-                                "height" to 90
+                    "snippet" .. {
+                        "publishedAt" .. "2023-07-24T16:09:27Z"
+                        "channelId" .. "UCM5gMM_HqfKHYIEJ3lstMUA"
+                        "title" .. "Which Football Club Could Cristiano Ronaldo Afford .. Buy? 💰"
+                        "description" .. "Sign up .. Sorare and get a FREE card: https://sorare.pxf.io/NellisShorts Give Soraredata a go for FREE: ..."
+                        "thumbnails" .. {
+                            "default" .. {
+                                "url" .. "https://i.ytimg.com/vi/aZM_42CcNZ4/default.jpg"
+                                "width" .. 120
+                                "height" .. 90
                             }
-                            "medium" to {
-                                "url" to "https://i.ytimg.com/vi/aZM_42CcNZ4/mqdefault.jpg"
-                                "width" to 320
-                                "height" to 180
+                            "medium" .. {
+                                "url" .. "https://i.ytimg.com/vi/aZM_42CcNZ4/mqdefault.jpg"
+                                "width" .. 320
+                                "height" .. 180
                             }
-                            "high" to {
-                                "url" to "https://i.ytimg.com/vi/aZM_42CcNZ4/hqdefault.jpg"
-                                "width" to 480
-                                "height" to 360
+                            "high" .. {
+                                "url" .. "https://i.ytimg.com/vi/aZM_42CcNZ4/hqdefault.jpg"
+                                "width" .. 480
+                                "height" .. 360
                             }
                         }
-                        "channelTitle" to "John Nellis"
-                        "liveBroadcastContent" to "none"
-                        "publishTime" to "2023-07-24T16:09:27Z"
+                        "channelTitle" .. "John Nellis"
+                        "liveBroadcastContent" .. "none"
+                        "publishTime" .. "2023-07-24T16:09:27Z"
                     }
                 }
             }
@@ -295,31 +295,31 @@ Every `json` or `array` builder will result in `JsonDataJsonNodeWrapper` object.
 
 `JsonDataJsonNodeWrapper` class provides various ways to get the json data in format you like.
 ```kotlin
-    val jsonData = json { //object to be used in below examples
-        "stringField" to "stringValue"
-        "intField" to 1
-        "booleanField" to true
-        "jsonField" to {
-            "myField" to "field"
+    val jsonData = json { //object .. be used in below examples
+        "stringField" .. "stringValue"
+        "intField" .. 1
+        "booleanField" .. true
+        "jsonField" .. {
+            "myField" .. "field"
         }
-        "nativeObjectField" to TestDataClass(
+        "nativeObjectField" .. TestDataClass(
             fieldOne = "myfield"
         )
-        "arrayConstruct" to arrayOf(
+        "arrayConstruct" .. arrayOf(
             {
-                "myField" to "1"
-                "mycash" to 3
+                "myField" .. "1"
+                "mycash" .. 3
             },
             {
-                "fieldOne" to 7
+                "fieldOne" .. 7
             }
         )
-        "arrayMe" to arrayOf(1,"2",3)
+        "arrayMe" .. arrayOf(1,"2",3)
     } 
 ```
 * Use `JsonDataJsonNodeWrapper#getNode` to get data as Jackson's object node.
   * `getNode` acts as bridge between JsonData and JacksonObjectNode.
-  * One of our library long term goal is to parser agnostic.
+  * One of our library long term goal is to be parser agnostic.
   * currently our implementation uses Jackson library as core java parser.
   ```kotlin
     val objectNode = jsonData.getNode()
