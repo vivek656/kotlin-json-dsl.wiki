@@ -62,8 +62,8 @@ val myJson = json {
 }
 ```
 
-**Value can be anything, integer , json, object etc anything** <br>
-As you can see we can give value as kotlin object as well. as long as they 
+**Value can be anything, integer , json, object etc.** <br>
+We can give value as kotlin object as well. as long as they 
 are serializable via jackson or other json parsers.
 ```kotlin
 val myJson = json {
@@ -80,7 +80,7 @@ val myJson = json {
 ```
 
 `arrayOf` **construct to create array**</br>
-This is one of the way to create Array is using kotlin arrayOf syntax <br>
+One of the way to create Array is using kotlin arrayOf syntax <br>
 there are some rule working with arrayOf
 * **Array of kotlin objects**
     ```kotlin
