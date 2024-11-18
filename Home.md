@@ -295,7 +295,7 @@ Every `json` or `array` builder will result in `JsonDataJsonNodeWrapper` object.
 
 `JsonDataJsonNodeWrapper` class provides various ways to get the json data in format you like.
 ```kotlin
-    val jsonData = json { //object .. be used in below examples
+    val jsonData = json { //object to be used in below examples
         "stringField" .. "stringValue"
         "intField" .. 1
         "booleanField" .. true
