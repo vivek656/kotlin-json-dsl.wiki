@@ -53,7 +53,7 @@ line feed is used for this
 Jsons can be nested to any level you want
 ```kotlin
 val myJson = json {
-    "myField" .. { //no need .. add json { } symbolize json { } implicitly
+    "myField" .. { //no need to add json { } symbolize json { } implicitly
         "myval" .. "value"
         "objectVal" .. {
             "intVal" .. 1
