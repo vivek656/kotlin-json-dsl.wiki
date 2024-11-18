@@ -112,7 +112,7 @@ there are some rule working with arrayOf
             "arrayConstruct" .. arrayOf(
                 "1" ,
                  2 ,
-                { //json will not be added .. array
+                { //json will not be added to array
                     "myField" .. "9"
                 }    
             ) 
@@ -172,7 +172,7 @@ Another way to create array is to use the `array` builder.</br>
   ```
 * use `+` to add any other kotlin value </br>
   * we can use `+` to add any other kotlin value
-  * we cannot use `+` with implicit json i.e. `+ { }` is not legal.you code may compile but 
+  * we cannot use `+` with implicit json i.e. `+ { }` is not legal. your code may compile but 
     result will not be as expected.
   * we can mix `plus { }` with `+` . 
   * `plus { }` is equivalent to `+ json { }`
